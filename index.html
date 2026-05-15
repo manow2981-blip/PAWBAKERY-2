@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PawBakery | Healthy Treats for Happy Pets</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fff8f7;
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    box-shadow:0 2px 15px rgba(0,0,0,0.08);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.logo h2{
+    color:#ff6f91;
+    font-size:32px;
+}
+
+nav ul{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#444;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ff6f91;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:60px;
+    flex-wrap:wrap;
+    padding:140px 8% 80px;
+    background:
+    linear-gradient(rgba(255,248,247,0.88),rgba(255,248,247,0.88)),
+    url('https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-text{
+    flex:1;
+    min-width:300px;
+}
+
+.hero-text h1{
+    font-size:72px;
+    line-height:1.1;
+    color:#ff6f91;
+}
+
+.hero-text p{
+    margin:25px 0;
+    font-size:20px;
+    max-width:600px;
+}
+
+.hero-btns{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 30px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.primary-btn{
+    background:#ff6f91;
+    color:white;
+}
+
+.primary-btn:hover{
+    background:#ff4d7a;
+}
+
+.secondary-btn{
+    border:2px solid #ff6f91;
+    color:#ff6f91;
+}
+
+.secondary-btn:hover{
+    background:#ff6f91;
+    color:white;
+}
+
+.hero-image{
+    width:420px;
+    background:white;
+    border-radius:30px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+    animation:float 4s ease-in-out infinite;
+}
+
+.hero-image img{
+    width:100%;
+    border-radius:25px;
+}
+
+/* SECTION */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:46px;
+    color:#ff6f91;
+}
+
+.section-title p{
+    margin-top:10px;
+    color:#777;
+}
+
+/* PRODUCTS */
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.service-card{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 5px 18px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+}
+
+.service-card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.service-content{
+    padding:22px;
+}
+
+.service-content h3{
+    color:#ff6f91;
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:24px;
+    color:#ff4d7a;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.order-btn{
+    width:100%;
+    border:none;
+    background:#ff6f91;
+    color:white;
+    padding:12px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.order-btn:hover{
+    background:#ff4d7a;
+}
+
+/* ABOUT */
+
+.about-box{
+    background:#ffe8ee;
+    border-radius:35px;
+    padding:50px;
+    line-height:1.8;
+    text-align:center;
+}
+
+/* AI */
+
+.ai-section{
+    display:flex;
+    align-items:center;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.ai-image{
+    flex:1;
+}
+
+.ai-image img{
+    width:100%;
+    border-radius:30px;
+}
+
+.ai-text{
+    flex:1;
+}
+
+.ai-text h2{
+    color:#ff6f91;
+    margin-bottom:20px;
+    font-size:42px;
+}
+
+.ai-text ul{
+    margin-left:20px;
+    line-height:2;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:25px;
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* REVIEW */
+
+.reviews{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.review-card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 5px 18px rgba(0,0,0,0.08);
+}
+
+.review-card h4{
+    color:#ff6f91;
+    margin-bottom:10px;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    margin:10px 0;
+    font-size:18px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#ff6f91;
+    color:white;
+    text-align:center;
+    padding:60px 8%;
+}
+
+/* ANIMATION */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+nav{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav ul{
+    flex-direction:column;
+}
+
+.hero{
+    text-align:center;
+}
+
+.hero-text h1{
+    font-size:46px;
+}
+
+.hero-btns{
+    justify-content:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+
+<img src="32F37175-26F0-4C93-B606-3EFDC2A7F61D.jpeg">
+
+<h2>PawBakery</h2>
+
+</div>
+
+<ul>
+
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#ai">AI</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+
+<h1>
+Healthy Treats <br>
+for Happy Pets
+</h1>
+
+<p>
+Premium bakery for dogs & cats.
+Fresh homemade treats made with love,
+healthy ingredients, and adorable designs.
+</p>
+
+<div class="hero-btns">
+
+<a href="#products" class="btn primary-btn">
+Shop Now
+</a>
+
+<a href="#about" class="btn secondary-btn">
+Learn More
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="32F37175-26F0-4C93-B606-3EFDC2A7F61D.jpeg">
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="section-title">
+
+<h2>About PawBakery</h2>
+
+<p>Healthy homemade bakery for pets</p>
+
+</div>
+
+<div class="about-box">
+
+<p>
+PawBakery is a premium bakery brand for pets.
+We create healthy cakes, cookies, and treats
+for dogs and cats using high-quality ingredients.
+No sugar. No harmful chemicals. Only love.
+</p>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products">
+
+<div class="section-title">
+
+<h2>Popular Products</h2>
+
+<p>Healthy bakery treats for dogs & cats</p>
+
+</div>
+
+<div class="services">
+
+<!-- PRODUCT 1 -->
+
+<div class="service-card">
+
+<img src="04C9AAA1-6A0E-4312-9B9F-79E3C8BB5F1E.jpeg">
+
+<div class="service-content">
+
+<h3>Dogaroon XL</h3>
+
+<p>
+Healthy macarons for pets
+made with premium ingredients
+</p>
+
+<div class="price">฿149</div>
+
+<button class="order-btn">
+Order Now
+</button>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 2 -->
+
+<div class="service-card">
+
+<img src="D3F3827C-EF1A-44FF-8D1A-64F0CCF03B2C.jpeg">
+
+<div class="service-content">
+
+<h3>Liver Lava Cake</h3>
+
+<p>
+No flour, egg, or cow milk.
+Healthy cake for pets.
+</p>
+
+<div class="price">฿149</div>
+
+<button class="order-btn">
+Order Now
+</button>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 3 -->
+
+<div class="service-card">
+
+<img src="3BE171C9-7E27-42F8-BB99-086AF77EC5A9.jpeg">
+
+<div class="service-content">
+
+<h3>Birthday Cake Set</h3>
+
+<p>
+Premium birthday cakes
+for dogs & cats
+</p>
+
+<div class="price">฿249</div>
+
+<button class="order-btn">
+Order Now
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- AI SECTION -->
+
+<section id="ai">
+
+<div class="section-title">
+
+<h2>Generative AI for Business</h2>
+
+<p>Using AI to improve marketing and branding</p>
+
+</div>
+
+<div class="ai-section">
+
+<div class="ai-image">
+
+<img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+<div class="ai-text">
+
+<h2>AI Features</h2>
+
+<ul>
+
+<li>Create social media captions</li>
+<li>Generate advertising content</li>
+<li>Analyze customer behavior</li>
+<li>Create business plans</li>
+<li>Improve marketing strategy</li>
+
+</ul>
+
+<br>
+
+<p>
+Example Prompt:
+"Create an Instagram caption
+for a healthy dog birthday cake promotion."
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<div class="section-title">
+
+<h2>Gallery</h2>
+
+<p>Happy moments with our furry customers</p>
+
+</div>
+
+<div class="gallery">
+
+<img src="04C9AAA1-6A0E-4312-9B9F-79E3C8BB5F1E.jpeg">
+
+<img src="D3F3827C-EF1A-44FF-8D1A-64F0CCF03B2C.jpeg">
+
+<img src="3BE171C9-7E27-42F8-BB99-086AF77EC5A9.jpeg">
+
+</div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section id="reviews">
+
+<div class="section-title">
+
+<h2>Customer Reviews</h2>
+
+<p>What customers say about us</p>
+
+</div>
+
+<div class="reviews">
+
+<div class="review-card">
+
+<h4>Mint ⭐⭐⭐⭐⭐</h4>
+
+<p>
+“My dog loved the birthday cake so much!”
+</p>
+
+</div>
+
+<div class="review-card">
+
+<h4>Bank ⭐⭐⭐⭐⭐</h4>
+
+<p>
+“Beautiful premium website and healthy treats.”
+</p>
+
+</div>
+
+<div class="review-card">
+
+<h4>Nam ⭐⭐⭐⭐⭐</h4>
+
+<p>
+“Cute bakery brand with amazing quality.”
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+<div class="section-title">
+
+<h2>Contact Us</h2>
+
+<p>Stay connected with PawBakery</p>
+
+</div>
+
+<p>Instagram: @pawbakery</p>
+<p>Facebook: PawBakery Thailand</p>
+<p>Line: @pawbakery</p>
+<p>Email: pawbakery@gmail.com</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>PawBakery 🐾</h2>
+
+<p>Healthy Treats for Happy Pets</p>
+
+<br>
+
+<p>
+© 2026 PawBakery Premium Website
+</p>
+
+</footer>
+
+</body>
+</html>
